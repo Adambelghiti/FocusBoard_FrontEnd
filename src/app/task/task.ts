@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NavbarComponent } from '../shared/navbar/navbar';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Task } from '../models/Task';
@@ -23,7 +23,7 @@ export class TaskComponent implements OnInit {
   description='';
   status='';
 
-  constructor(private route: ActivatedRoute, private taskService: TaskService) { }
+  constructor(private route: ActivatedRoute, private taskService: TaskService, private router: Router) { }
 
   ngOnInit(): void {
     this.loadTasks();
@@ -62,9 +62,12 @@ export class TaskComponent implements OnInit {
     this.buildTaskMap();
     this.goBack();
   }
-
+/*
   goBack(): void{
     window.history.back();
+  }*/
+  goBack(): void {
+    this.router.navigate(['/Tasks']);
   }
   editTask(): void {
     // Placeholder for edit task functionality
