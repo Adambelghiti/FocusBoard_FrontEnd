@@ -1,0 +1,11 @@
+<div class="d-flex justify-content-center align-items-center flex-column">
+  <h1>Login</h1>
+  <h3>Entrer les identifiants: </h3>
+  <form action="OnSubmit()" class="d-flex flex-column justify-content-center">
+    <label> Entrer Login: </label>
+    <input type="text" [(ngModel)]="login" name="login">
+    <label> Entrer password: </label>
+    <input type="password" [(ngModel)]="mdp" name="mdp">
+    <button (click)="OnSubmit()">Login</button>
+  </form>
+</div>

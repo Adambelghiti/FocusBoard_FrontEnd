@@ -1,0 +1,17 @@
+<div class="d-flex flex-row container-fluid justify-content-center align-items-center p-5 " style="background-color:rgb(20, 20, 185); border: red solid 3px;">
+  <div class="d-flex align-items-center">
+    <img src="focus.png" alt="logo" width="50px">
+    <h3 style="color: white;">FocusBoard</h3>
+</div>
+  <div class="d-flex position-absolute gap-5">
+    <button class="btn btn-dark p-3" routerLink="/dashboard/admin">dashboard</button>
+    <button class="btn btn-dark" routerLink="/Tasks">Tasks</button>
+  </div>
+  <div class="d-flex gap-4 ms-auto">
+    <img src="avatar-icon.jpg" alt="logo" width="40px" class="rounded-circle">
+    <label>{{login}}</label>
+    <button (click)="logout()" class="btn btn-dark" style="background-color: red;">
+      <img src="power-icon.svg" alt="logo" width="20px" >
+    </button>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<app-navbar></app-navbar>
+<div class="d-flex justify-content-center align-items-center flex-column gap-3 mt-5">
+  <p>task works!</p>
+<div class="d-flex flex-column">
+  <label>Task Title: {{taskMap.get(id)?.title}}</label>
+  <label>Task Description: {{taskMap.get(id)?.description}}</label>
+  <label>Task Completed: {{taskMap.get(id)?.status}}</label>
+</div>
+
+<div>
+  <button (click)="markAsCompleted()" class="btn-success">Mark as Completed</button>
+  <button (click)="deleteTask()" class="btn-danger">Delete Task</button>
+  <button (click)="OpenModal()" class="btn-warning">Edit Task</button>
+  <div *ngIf="isModalOpen" class="position-fixed top-0 start-0 vh-100 w-100 d-flex justify-content-center align-items-center overflow-auto"
+  style="background-color: rgba(217, 122, 56, 0.3);z-index: 1050;height: 100vh;"  (click)="CloseModal()">
+    <div class="d-flex flex-column justify-content-center align-items-center bg-white" style="max-width: 700px;" (click)="$event.stopPropagation()">
+      <h3>Edit Title:</h3>
+      <label for="editTitle">Title:</label>
+      <input type="text" id="editTitle" [(ngModel)]="title" class="form-control mb-2">
+      <label for="editDescription">Description:</label>
+      <input type="text" id="editDescription" [(ngModel)]="description" class="form-control mb-2">
+      <label for="editStatus">Status:</label>
+      <input type="text" id="editStatus" [(ngModel)]="status" class="form-control mb-2">
+      <button (click)="validateEdit()" class="btn btn-primary">Valider</button>
+    </div>
+
+  </div>
+</div>
+<div>
+  <button (click)="goBack()" class="btn btn-primary mt-5">Back to Tasks</button>
+</div>
+
+</div>

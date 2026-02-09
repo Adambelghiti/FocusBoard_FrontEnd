@@ -1,0 +1,11 @@
+<app-navbar></app-navbar>
+<div class="d-flex flex-column p-5">
+  <h2>Tasks Page</h2>
+  <p>Welcome to the Tasks page!</p>
+</div>
+<div *ngIf="this.tasks.length>0" class=" d-flex justify-content-center gap-3">
+  <h3>Task List:</h3>
+  <div *ngFor="let t of tasks" class="d-flex justify-content-center align-items-center">
+    <button (click)="onClick(t)">{{t.title}}</button>
+  </div>
+</div>
